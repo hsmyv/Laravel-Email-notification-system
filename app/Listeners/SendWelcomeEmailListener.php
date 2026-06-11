@@ -22,6 +22,7 @@ class SendWelcomeEmailListener
      */
     public function handle(UserRegistered $event): void
     {
+        \Log::info('Redis queue listener işlədi');
         SendWelcomeEmailJob::dispatch($event->user);
     }
 }

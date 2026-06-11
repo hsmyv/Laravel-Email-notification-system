@@ -16,7 +16,10 @@ class SendWelcomeEmailJob implements ShouldQueue
 
     public int $tries = 3;
 
-    public int $backoff = 10;
+    public function backoff(): array
+    {
+        return [10, 30, 60];
+    }
 
     public int $timeout = 30;
 
